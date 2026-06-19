@@ -1,0 +1,371 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pink-50: #fdf2f8;
+  --color-pink-100: #fce7f3;
+  --color-pink-200: #fbcfe8;
+  --color-pink-300: #f9a8d4;
+  --color-pink-400: #f472b6;
+  --color-pink-500: #ec4899;
+  --color-pink-600: #db2777;
+
+  --color-lavender-50: #f5f3ff;
+  --color-lavender-100: #ede9fe;
+  --color-lavender-200: #ddd6fe;
+  --color-lavender-300: #c4b5fd;
+  --color-lavender-400: #a78bfa;
+  --color-lavender-500: #8b5cf6;
+
+  --color-peach-50: #fff7ed;
+  --color-peach-100: #ffedd5;
+  --color-peach-200: #fed7aa;
+  --color-peach-300: #fdba74;
+  --color-peach-400: #fb923c;
+
+  --color-plum-50: #faf5ff;
+  --color-plum-100: #f3e8ff;
+  --color-plum-200: #e9d5ff;
+  --color-plum-300: #d8b4fe;
+  --color-plum-400: #c084fc;
+  --color-plum-500: #a855f7;
+  --color-plum-600: #9333ea;
+  --color-plum-700: #7e22ce;
+  --color-plum-800: #6b21a8;
+  --color-plum-900: #581c87;
+
+  --color-cream-50: #fffbf0;
+  --color-cream-100: #fef3c7;
+  --color-cream-200: #fde68a;
+
+  --color-warmred-400: #f87171;
+  --color-warmred-500: #ef4444;
+  --color-warmred-600: #dc2626;
+
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-soft: pulse-soft 2s ease-in-out infinite;
+  --animate-sparkle: sparkle 1.5s ease-in-out infinite;
+  --animate-bounce-in: bounce-in 0.5s ease-out;
+  --animate-slide-up: slide-up 0.6s ease-out;
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-soft {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes sparkle {
+
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes bounce-in {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+
+  50% {
+    transform: scale(1.05);
+  }
+
+  70% {
+    transform: scale(0.9);
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  0% {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background: linear-gradient(135deg, #fdf2f8 0%, #f5f3ff 50%, #fff7ed 100%);
+    color: #1e1b3a;
+    min-height: 100vh;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+
+  .dark body,
+  body.dark {
+    background: radial-gradient(circle at top, #3a1454 0%, #220c34 40%, #14081f 100%);
+    color: #f8f3ff;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl font-heading font-semibold text-lg text-white transition-all duration-300 cursor-pointer;
+    background: linear-gradient(135deg, #ec4899, #a855f7);
+    box-shadow: 0 4px 15px rgba(236, 72, 153, 0.3);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(236, 72, 153, 0.4);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl font-heading font-semibold text-lg transition-all duration-300 cursor-pointer;
+    background: rgba(168, 85, 247, 0.1);
+    color: #a855f7;
+    border: 2px solid rgba(168, 85, 247, 0.3);
+  }
+
+  .btn-secondary:hover {
+    background: rgba(168, 85, 247, 0.2);
+    border-color: rgba(168, 85, 247, 0.5);
+    transform: translateY(-2px);
+  }
+
+  .dark .btn-secondary {
+    background: rgba(168, 85, 247, 0.15);
+    color: #c4b5fd;
+    border-color: rgba(168, 85, 247, 0.4);
+  }
+
+  .card {
+    @apply rounded-3xl p-6 transition-all duration-300;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(236, 72, 153, 0.1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(236, 72, 153, 0.1);
+    border-color: rgba(236, 72, 153, 0.2);
+  }
+
+  .dark .card {
+    background: rgba(33, 14, 53, 0.92);
+    border-color: rgba(192, 132, 252, 0.28);
+    box-shadow: 0 10px 34px rgba(0, 0, 0, 0.35);
+  }
+
+  .dark .card:hover {
+    border-color: rgba(168, 85, 247, 0.3);
+    box-shadow: 0 12px 40px rgba(168, 85, 247, 0.1);
+  }
+
+  .card-selectable {
+    @apply cursor-pointer;
+  }
+
+  .card-selectable.selected {
+    border-color: #ec4899;
+    background: rgba(236, 72, 153, 0.08);
+    box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.15);
+  }
+
+  .dark .card-selectable.selected {
+    border-color: #a855f7;
+    background: rgba(168, 85, 247, 0.15);
+    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2);
+  }
+
+  .chat-bubble {
+    @apply rounded-2xl px-5 py-3 max-w-[80%] text-sm leading-relaxed;
+  }
+
+  .chat-bubble-left {
+    @apply self-start;
+    background: rgba(168, 85, 247, 0.1);
+    border-bottom-left-radius: 4px;
+  }
+
+  .chat-bubble-right {
+    @apply self-end text-white;
+    background: linear-gradient(135deg, #ec4899, #a855f7);
+    border-bottom-right-radius: 4px;
+  }
+
+  .chat-bubble-system {
+    @apply self-center text-center text-xs px-4 py-2 rounded-xl;
+    background: rgba(251, 146, 60, 0.1);
+    color: #f97316;
+  }
+
+  .dark .chat-bubble-left {
+    background: rgba(168, 85, 247, 0.2);
+  }
+
+  .dark .chat-bubble-system {
+    background: rgba(251, 146, 60, 0.15);
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #ec4899, #a855f7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .section-container {
+    @apply max-w-6xl mx-auto px-4 py-12;
+  }
+
+  .input-field {
+    @apply w-full px-5 py-3 rounded-xl text-base transition-all duration-200 outline-none font-body;
+    background: rgba(255, 255, 255, 0.9);
+    border: 2px solid rgba(168, 85, 247, 0.15);
+  }
+
+  .input-field:focus {
+    border-color: #a855f7;
+    box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.1);
+  }
+
+  .dark .input-field {
+    background: rgba(21, 9, 35, 0.96);
+    border-color: rgba(192, 132, 252, 0.52);
+    color: #fff7ff;
+  }
+
+  .dark .input-field:focus {
+    border-color: #a855f7;
+    box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.2);
+  }
+
+  .badge-card {
+    @apply flex flex-col items-center gap-2 p-4 rounded-2xl text-center text-sm;
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(168, 85, 247, 0.1);
+  }
+
+  .badge-card.unlocked {
+    background: linear-gradient(135deg, rgba(236, 72, 153, 0.1), rgba(168, 85, 247, 0.1));
+    border-color: rgba(236, 72, 153, 0.3);
+  }
+
+  .badge-card.locked {
+    opacity: 0.4;
+    filter: grayscale(1);
+  }
+
+  .dark .badge-card {
+    background: rgba(30, 15, 50, 0.5);
+    border-color: rgba(168, 85, 247, 0.2);
+  }
+
+  .progress-bar {
+    @apply w-full h-3 rounded-full overflow-hidden;
+    background: rgba(168, 85, 247, 0.1);
+  }
+
+  .progress-bar-fill {
+    @apply h-full rounded-full transition-all duration-700 ease-out;
+    background: linear-gradient(90deg, #ec4899, #a855f7);
+  }
+
+  .score-meter {
+    @apply relative w-full h-4 rounded-full overflow-hidden;
+    background: rgba(168, 85, 247, 0.1);
+  }
+
+  .score-meter-fill {
+    @apply absolute top-0 left-0 h-full rounded-full transition-all duration-1000 ease-out;
+  }
+
+  .tab-button {
+    @apply px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200 cursor-pointer;
+    color: #666;
+  }
+
+  .tab-button.active {
+    background: linear-gradient(135deg, #ec4899, #a855f7);
+    color: white;
+  }
+
+  .tab-button:not(.active):hover {
+    background: rgba(168, 85, 247, 0.1);
+  }
+
+  .dark .tab-button {
+    color: #ded1f4;
+  }
+}
+
+@layer utilities {
+  .glass {
+    backdrop-filter: blur(20px);
+    background: rgba(255, 255, 255, 0.7);
+  }
+
+  .dark .glass {
+    background: rgba(24, 10, 39, 0.88);
+  }
+}
+
+.dark .input-field::placeholder {
+  color: #ceb9eb;
+}
